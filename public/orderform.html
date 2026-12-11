@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Запись в автосервис</title>
+  <link rel="stylesheet" href="orderform.css" />
+  <link href="https://fonts.googleapis.com/css?family=Manrope:200,300,regular,500,600,700,800" rel="stylesheet" />
+  <script src="./JS/burger.js"></script>
+  <script src="./JS/id.js"></script>
+
+</head>
+
+<body>
+  <header>
+    <div class="top-navigation">
+      <div class="top-bar">
+        <div class="logo">
+          <a href="index.html">
+            <img src="./Images/лого.png" alt="AutoFather Logo" />
+          </a>
+        </div>
+        <nav class="menu">
+          <a href="index.html">Главная</a>
+          <a href="services.html">Услуги</a>
+          <a href="#">Запись</a>
+          <a href="question.html">Форум</a>
+          <a href="contacs.html">Контакты</a>
+          <a href="#" id="profile-link">
+            <img src="./Images/Профиль.png" alt="Профиль" />
+          </a>
+        </nav>
+        <div class="burger-menu" onclick="toggleMenu()">
+          <img src="./Images/burger.png" alt="Меню" />
+        </div>
+        <div class="contact-info-header">
+          <div class="place">
+            <img src="./Images/место.png" alt="Местоположение" />
+            <p>
+              <a href="https://www.google.com/maps/search/?api=1&query=Шаранговича+64" target="_blank"
+                rel="noopener noreferrer" class="address-link">
+                Шаранговича 64
+              </a>
+            </p>
+          </div>
+          <div class="number">
+            <p class="phone"><a href="tel:+375297683388">+375 (29) 768 33 88</a></p>
+            <p>Ежедневно 09:00 - 21:00</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="form-container">
+    <h2>Записаться в автосервис</h2>
+    <form id="orderForm">
+
+
+
+      <div class="form-group">
+        <label for="service">Выберите услугу <span class="required">*</span></label>
+        <select id="oservice" required>
+          <option value=" " disabled selected>Выберите услугу</option>
+
+        </select>
+      </div>
+
+      <div id="registeredFields" style="display: none;">
+        <div class="form-group">
+          <label for="car">Выберите автомобиль <span class="required">*</span></label>
+          <select id="ocar" required>
+            <option value=" " disabled selected>Выберите автомобиль</option>
+
+          </select>
+        </div>
+      </div>
+
+
+
+
+      <div id="unregisteredFields" style="display: none;">
+        <fieldset>
+          <legend>Информация о автомобиле</legend>
+
+          <div class="form-group flex-row">
+            <label for="make">Марка <span class="required">*</span></label>
+            <input type="text" id="omake" name="make" maxlength="30" placeholder="Марка" list="carMakes" />
+            <datalist id="carMakes"></datalist>
+
+          </div>
+          <div class="error-message" id="omakeError"></div>
+          <div class="form-group flex-row">
+            <label for="model">Модель <span class="required">*</span></label>
+            <input type="text" id="omodel" name="model" maxlength="30" placeholder="Модель" />
+
+          </div>
+          <div class="error-message" id="omodelError"></div>
+          <div class="form-group flex-row">
+            <label for="year">Год <span class="required">*</span></label>
+            <input type="number" id="oyear" name="year" placeholder="Год" />
+
+          </div>
+          <div class="error-message" id="oyearError"></div>
+        </fieldset>
+      </div>
+
+      <!-- Группа о личных данных -->
+      <fieldset>
+        <legend>Личные данные</legend>
+
+        <div class="form-group flex-row">
+          <label for="name">Ваше имя <span class="required">*</span></label>
+          <input type="text" id="oname" name="name" maxlength="50" placeholder="Введите Ваше имя" required />
+
+        </div>
+        <div class="error-message" id="nameOrdError"></div>
+
+
+        <div class="form-group flex-row">
+          <label for="sername">Ваша фамилия <span class="required">*</span></label>
+          <input type="text" id="osername" name="sername" maxlength="30" placeholder="Введите Вашу фамилию" required />
+
+        </div>
+        <div class="error-message" id="sernameOrdError"></div>
+
+        <div class="form-group flex-row">
+          <label for="phone">Телефон <span class="required">*</span></label>
+          <input type="tel" id="ophone" name="phone" maxlength="13" placeholder="+375 (99) 999-99-99" required />
+
+        </div>
+        <div class="error-message" id="telOrdError"></div>
+
+        <div class="form-group flex-row">
+          <label for="email">E-mail <span class="required">*</span></label>
+          <input type="email" id="oemail" name="email" maxlength="100" placeholder="Введите Ваш email" />
+
+        </div>
+        <div class="error-message" id="emailOrdError"></div>
+
+
+
+        <div class="form-group flex-row">
+          <label for="date">Выберите дату <span class="required">*</span></label>
+          <input type="date" id="odate" required />
+        </div>
+        <div class="form-group flex-row">
+          <label for="time">Выберите время <span class="required">*</span></label>
+          <select id="otime" required>
+            <option value="" disabled selected>Выберите время</option>
+          </select>
+        </div>
+        <div class="error-message" id="datetimeError"></div>
+
+        <div class="form-group">
+          <label for="comment">Комментарий</label>
+          <textarea id="ocomment" maxlength="255" placeholder="Ваш комментарий..."></textarea>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="submit-button">Записаться</button>
+    </form>
+  </div>
+
+  <div id="error-notification" class="error-notification" style="display: none; position: fixed; top: 0; left: 0; width: 100%; background-color: #f8d7da; color: #EC1826; text-align: center; padding: 10px; z-index: 1000;">
+    <span id="error-message">Произошла ошибка. Попробуйте ещё раз.</span>
+    <button onclick="hideNotification()" style="margin-left: 10px; background-color: #EC1826; color: white; border: none; padding: 5px 10px; cursor: pointer;">Закрыть</button>
+</div>
+
+
+  <footer class="footer">
+
+    <div class="footer-bottom">
+      <p>
+        © ООО "AutoFather", 2025.<br />
+        Все права защищены. Информация на сайте не является публичной офертой.<br />
+        Автор сайта: Васильева Диана.
+      </p>
+    </div>
+  </footer>
+
+  <script src="./JS/orderuser.js"> </script>
+</body>
+
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Контакты</title>
+  <link rel="stylesheet" href="contacs.css" />
+  <link href="https://fonts.googleapis.com/css?family=Manrope:200,300,regular,500,600,700,800" rel="stylesheet" />
+  <script src="./JS/burger.js"></script>
+  <script src="./JS/id.js"></script>
+
+</head>
+
+<body>
+  <!-- Шапка сайта -->
+  <header>
+    <div class="top-navigation">
+      <div class="top-bar">
+        <div class="logo">
+          <a href=" index.html">
+            <img src=" ./Images/лого.png" alt="AutoFather Logo" />
+          </a>
+        </div>
+        <nav class="menu">
+          <a href="index.html">Главная</a>
+          <a href="services.html">Услуги</a>
+          <a href="orderform.html">Запись</a>
+          <a href="question.html">Форум</a>
+          <a href="contacs.html">Контакты</a>
+          <a href="#" id="profile-link">
+            <img src="./Images/Профиль.png" alt="Профиль" />
+          </a>
+        </nav>
+
+
+        <div class="burger-menu" onclick="toggleMenu()">
+          <img src=" ./Images/burger.png" alt="Меню" />
+        </div>
+
+        <div class="contact-info-header">
+          <div class="place">
+            <img src="./Images/место.png" alt="Местоположение" />
+            <p>
+              <a href="https://www.google.com/maps/search/?api=1&query=Шаранговича+64" target="_blank"
+                rel="noopener noreferrer" class="address-link">
+                Шаранговича 64
+              </a>
+            </p>
+          </div>
+          <div class="number">
+            <p class="phone"><a href="tel:+375297683388">+375 (29) 768 33 88</a></p>
+            <p>Ежедневно 09:00 - 21:00</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+
+  <div class="breadcrumbs"><a href=" index.html">Главная | </a> <span>Контакты</span></div>
+
+  <!-- Блок с контактной информацией -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Контактная информация “AutoFather”</h1>
+      <div class="contact-details">
+        <div class="contact-item">
+          <img src=" ./Images/Гараж.png" alt="Адрес" />
+          <p>г. Минск<br />ул. Шаранговича 64</p>
+        </div>
+        <div class="contact-item">
+          <img src=" ./Images/телефон.png" alt="Телефон" />
+          <p class="tel"><a href="tel: +375 (29) 768 33 88">+375 (29) 768 33 88</a></p>
+        </div>
+        <div class="contact-item">
+          <img src=" ./Images/часы.png" alt="График" />
+          <p>Ежедневно 09:00 - 21:00</p>
+        </div>
+      </div>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/autofather_minsk?igsh=eTBkczIyN2ppb291" target="_blank">
+          <img src="./Images/инста.png" alt="Instagram" />
+      </a>
+      <a href="https://t.me/+375293052056" target="_blank">
+          <img src="./Images/телеграм.png" alt="Telegram" />
+      </a>
+      <a href="viber://chat?number=+375293052056" target="_blank">
+          <img src="./Images/вайбер.png" alt="Viber" />
+      </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="map-section">
+    <div class="container">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2351.7639296890165!2d27.4294622!3d53.8826247!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46dbdae5b29e0b49%3A0x9ef4853f9f04afb2!2z0YPQu9C40YbQsCDQqNCw0YDQsNC90LPQvtCy0LjRh9CwIDY0LCDQnNC40L3RgdC6LCDQnNC40L3RgdC60LDRjyDQvtCx0LvQsNGB0YLRjCAyMjAwMTk!5e0!3m2!1sru!2sby!4v1732467251643!5m2!1sru!2sby"
+        width="1920" height="811" style="border: 0" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-bottom">
+      <p>
+         © ООО "AutoFather", 2025.<br />
+        Все права защищены. Информация на сайте не является публичной офертой.<br />
+        Автор сайта: Васильева Диана.
+      </p>
+    </div>
+  </footer>
+</body>
+
+</html>

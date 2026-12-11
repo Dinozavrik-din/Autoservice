@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Администратор автосервиса</title>
+  <link rel="stylesheet" href="admin.css" />
+  <link href="https://fonts.googleapis.com/css?family=Manrope:200,300,regular,500,600,700,800" rel="stylesheet" />
+
+</head>
+
+<body>
+  <div class="sidebar">
+    <h2>Админ Панель</h2>
+    <a href="#users" onclick="showSection('users')">Пользователи</a>
+    <a href="#services" onclick="showSection('services')">Услуги</a>
+    <a href="#cars" onclick="showSection('cars')">Машины</a>
+    <a href="#workers" onclick="showSection('workers')">Работники</a>
+    <a href="#reviews" onclick="showSection('reviews')">Отзывы</a>
+    <a href="#questions" onclick="showSection('questions')">Вопросы</a>
+    <a href="#orders" onclick="showSection('orders')">Заказы</a>
+    <div class="logout-container">
+      <a href="index.html" class="logout-button">Выйти</a>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- Модальное окно для ввода данных -->
+    <div id="user-modal" style="display:none;">
+      <h2 id="umodal-title">Добавить пользователя</h2>
+      <label for="name">Имя:</label>
+      <input type="text" id="uname" maxlength="50" required>
+      <div id="nameError"></div>
+
+      <label for="sername">Фамилия:</label>
+      <input type="text" id="username" maxlength="50" required>
+      <div id="surnameError"></div>
+
+      <label for="phone">Телефон:</label>
+      <input type="text" id="uphone" maxlength="13" required placeholder="+375 (99) 999-99-99">
+      <div id="telError"></div>
+
+      <label for="email">Email:</label>
+      <input type="email" id="uemail" maxlength="100" required>
+      <div id="emailError"></div>
+
+      <label for="password">Пароль (автоматически сгенерируется):</label>
+      <!-- <input type="text" id="upassword" placeholder="Пароль будет сгенерирован автоматически" readonly>-->
+
+      <button onclick="saveUser()">Сохранить</button>
+      <button onclick="cancel()">Отмена</button>
+    </div>
+
+
+    <!-- Пользователи -->
+    <div class="section" id="users">
+      <h2>Пользователи</h2>
+      <button class="btn" onclick="addUser()">Добавить</button>
+      <input type="text" id="search-input" placeholder="Поиск пользователей" />
+      <button class="btn" onclick="searchUsers()">Искать</button>
+      <div id="user-no-results-message" style="display: none;">Нет результатов</div>
+      <button class="btn" id="user-reset-button" style="display:none;" onclick="resetUserSearch()">Сбросить
+        поиск</button>
+      <button class="btn" id="export-button" onclick="exportClientsToExcel()">Экспортировать</button>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Имя</th>
+            <th>Фамилия</th>
+            <th>Телефон</th>
+            <th>Email</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody id="clients-table-body">
+          <!-- Данные будут добавлены здесь -->
+        </tbody>
+      </table>
+      <div id="no-results-message" style="display:none; color: red;">Нет результатов</div>
+    </div>
+
+    <script src="./JS/clients.js"> </script>
+
+
+
+
+    <!-- Модальное окно для услуг -->
+    <div id="service-modal" style="display:none;">
+      <h2 id="smodal-title">Добавить услугу</h2>
+
+      <label for="serviceName">Название:</label>
+      <input type="text" id="serviceName" maxlength="100" required>
+      <span class="error-message" id="name-error" style="color: rgb(255, 255, 255); display: none;"></span>
+
+      <label for="serviceCategory">Категория:</label>
+      <input type="text" id="serviceCategory" maxlength="100" required>
+      <span class="error-message" id="category-error" style="color: rgb(255, 255, 255); display: none;"></span>
+
+      <label for="serviceDescription">Описание:</label>
+      <textarea id="serviceDescription" maxlength="255" required></textarea>
+      <span class="error-message" id="description-error" style="color: rgb(255, 255, 255); display: none;"></span>
+
+      <label for="serviceCost">Цена:</label>
+      <input type="number" id="serviceCost" required>
+      <span class="error-message" id="cost-error" style="color: rgb(255, 255, 255); display: none;"></span>
+
+      <button id="pypypy">Сохранить</button>
+      <button onclick="cancelService()">Отмена</button>
+    </div>
+
+    <!-- Услуги -->
+    <div class="section" id="services">
+      <h2>Услуги</h2>
+      <button class="btn" onclick="addService()">Добавить</button>
+      <input type="text" id="service-search-input" placeholder="Поиск..." />
+      <button class="btn" onclick="searchServices()">Искать</button>
+      <button class="btn" id="reset-button" style="display:none;" onclick="resetSearch()">Сброс</button>
+      <button class="btn" id="export-button" onclick="exportServicesToExcel()">Экспортировать</button>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Категория</th>
+            <th>Описание</th>
+            <th>Цена</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody id="services-table-body">
+          <!-- Данные будут добавлены здесь -->
+        </tbody>
+      </table>
+      <div id="service-no-results-message" style="display:none; color: red;">Нет результатов</div>
+    </div>
+
+    <script src="./JS/services.js"> </script>
+
+
+
+
+    <!-- Модальное окно для добавления/редактирования машины -->
+    <div id="car-modal" style="display:none;">
+      <h2 id="mmodal-title">Добавить машину</h2>
+      <label for="make">Марка:</label>
+      <input type="text" id="make" maxlength="30" required>
+      <label for="model">Модель:</label>
+      <input type="text" id="model" maxlength="30" required>
+      <label for="year">Год:</label>
+      <input type="number" id="year" required>
+      <div id="cyearError"></div>
+      <label for="name">Имя:</label>
+      <input type="text" id="carname" maxlength="50" required>
+      <div id="cnameError"></div>
+      <label for="sername">Фамилия:</label>
+      <input type="text" id="carsername" maxlength="50" required>
+      <div id="csurnameError"></div>
+      <label for="comment">Комментарий:</label>
+      <textarea id="comment" maxlength="255"></textarea>
+      <button id="bebebe">Сохранить</button>
+      <button onclick="cancelCar()">Отмена</button>
+    </div>
+
+
+    <!-- Машины -->
+    <div class="section" id="cars">
+      <h2>Машины</h2>
+      <button class="btn" onclick="addCar()">Добавить машину</button>
+      <input type="text" id="car-search-input" placeholder="Поиск..." />
+      <button class="btn" onclick="searchCars()">Искать</button>
+      <button class="btn" id="car-reset-button" style="display:none;" onclick="resetCarSearch()">Сброс</button>
+      <button class="btn" id="export-button" onclick="exportCarsToExcel()">Экспортировать</button>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Марка</th>
+            <th>Модель</th>
+            <th>Год</th>
+            <th>Имя</th>
+            <th>Фамилия</th>
+            <th>Комментарий</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody id="cars-table-body">
+          <!-- Данные будут добавлены здесь -->
+        </tbody>
+      </table>
+      <div id="car-no-results-message" style="display:none; color: red;">Нет результатов</div>
+    </div>
+
+    <script src="./JS/cars.js"> </script>
+
+    <div id="worker-modal" style="display:none;">
+      <h2 id="wmodal-title"></h2>
+
+      <label for="wname">Имя:</label>
+      <input type="text" id="wname" maxlength="50" required>
+      <span class="error-message" id="wname-error" style="color: rgb(255, 255, 255); display: none;"></span>
+
+      <label for="wsername">Фамилия:</label>
+      <input type="text" id="wsername" maxlength="50" required>
+      <span class="error-message" id="sername-error" style="color: rgb(255, 255, 255); display: none;"></span>
+
+      <label for="wposition">Должность:</label>
+      <input type="text" id="wposition" maxlength="50" required>
+      <span class="error-message" id="position-error" style="color: rgb(255, 255, 255); display: none;"></span>
+
+      <label for="wphone">Телефон:</label>
+      <input type="text" id="wphone" maxlength="13" required>
+      <span class="error-message" id="phone-error" style="color: rgb(255, 255, 255); display: none;"></span>
+
+      <button id="tralala">Сохранить</button>
+      <button onclick="cancelWorker()">Отмена</button>
+    </div>
+
+    <!-- Работники -->
+    <div class="section" id="workers">
+      <h2>Работники</h2>
+      <button class="btn" onclick="addWorker()">Добавить</button>
+      <input type="text" id="worker-search-input" placeholder="Поиск по работникам..." />
+      <button class="btn" onclick="searchWorkers()">Искать</button>
+      <button class="btn" id="worker-reset-button" style="display:none;" onclick="resetWorkerSearch()">Сброс</button>
+      <button class="btn" id="export-button" onclick="exportWorkersToExcel()">Экспортировать</button>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Имя</th>
+            <th>Фамилия</th>
+            <th>Должность</th>
+            <th>Телефон</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody id="workers-table-body">
+          <!-- Данные будут добавлены здесь -->
+        </tbody>
+      </table>
+      <div id="worker-no-results-message" style="display:none; color: red;">Нет результатов</div>
+    </div>
+    <script src="./JS/workers.js"> </script>
+
+
+
+
+
+    <!-- Отзывы -->
+    <div class="section" id="reviews">
+      <h2>Отзывы</h2>
+      <input type="text" id="review-search-input" placeholder="Поиск по отзывам..." />
+      <button class="btn" onclick="searchReviews()">Искать</button>
+      <button class="btn" id="review-reset-button" style="display:none;" onclick="resetReviewSearch()">Сброс</button>
+      <button class="btn" id="export-button" onclick="exportReviewsToExcel()">Экспортировать</button>
+
+      <label for="review-action" id="review-action-l">Выберите действие:</label>
+      <select id="review-action" onchange="handleActionChange()">
+        <option value="all">Все отзывы</option>
+        <option value="approved">Одобренные</option>
+        <option value="unapproved">Неодобренные</option>
+        <option value="statistics">Статистика</option>
+      </select>
+      <div id="reviews-statistics" style="display: none;">
+        <h3>Статистика отзывов</h3>
+        <p>Всего отзывов: <span id="total-reviews">0</span></p>
+        <p>Одобрено: <span id="approved-reviews">0</span></p>
+        <p>Неодобрено: <span id="unapproved-reviews">0</span></p>
+        <p>Средний рейтинг: <span id="average-rating">0</span></p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Пользователь</th>
+            <th>Рейтинг</th>
+            <th>Отзыв</th>
+            <th>Услуга</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody id="reviews-table-body">
+          <!-- Данные будут добавлены здесь -->
+        </tbody>
+      </table>
+      <div id="review-no-results-message" style="display:none; color: red;">Нет результатов</div>
+
+
+    </div>
+
+
+
+
+    <script src="./JS/reviews.js"> </script>
+
+    <!-- Форма для ответа на вопрос -->
+    <div id="answer-form" style="display: none;">
+      <h3>Ответ на вопрос</h3>
+      <form id="form-answer">
+        <input type="hidden" id="question-id" value="">
+        <div class="input-group">
+          <label for="answer">Ваш ответ:</label>
+          <textarea id="answer" required></textarea>
+        </div>
+        <button type="submit">Сохранить ответ</button>
+        <button type="button" onclick="closeAnswerForm()">Отмена</button>
+      </form>
+    </div>
+
+    <!-- Форма для редактирования вопроса -->
+    <div id="edit-form" style="display: none;">
+      <h3>Редактировать вопрос</h3>
+      <form id="form-edit">
+        <input type="hidden" id="edit-question-id" value="">
+        <div class="input-group">
+          <label for="edit-question">Ваш вопрос:</label>
+          <textarea id="edit-question" required></textarea>
+        </div>
+        <div class="input-group">
+          <label for="edit-answer">Ответ:</label>
+          <textarea id="edit-answer"></textarea>
+        </div>
+        <button type="submit">Сохранить изменения</button>
+        <button type="button" onclick="closeEditForm()">Отмена</button>
+      </form>
+    </div>
+
+    <!-- Вопросы -->
+    <div class="section" id="questions">
+      <h2>Вопросы пользователей</h2>
+      <input type="text" id="question-search-input" placeholder="Поиск по вопросам..." />
+      <button class="btn" onclick="searchQuestions()">Искать</button>
+      <button class="btn" id="question-reset-button" style="display:none;"
+        onclick="resetQuestionSearch()">Сброс</button>
+      <button class="btn" onclick="filterAnsweredQuestions()">Отвеченные</button>
+      <button class="btn" onclick="filterUnansweredQuestions()">Неотвеченные</button>
+      <button class="btn" id="question-filter-reset-button" style="display:none;" onclick="resetQuestionFilter()">Сброс
+        фильтра</button>
+      <button class="btn" id="export-button" onclick="exportQuestionsToExcel()">Экспортировать</button>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Вопрос</th>
+            <th>Ответ</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody id="questions-table-body">
+          <!-- Данные будут добавлены здесь -->
+        </tbody>
+      </table>
+      <div id="question-no-results-message" style="display:none; color: red;">Нет результатов</div>
+    </div>
+
+    <script src="./JS/questions.js"> </script>
+
+  <div id="error-notification" class="error-notification" style="display: none; position: fixed; top: 0; left: 0; width: 100%; background-color: #f8d7da; color: #EC1826; text-align: center; padding: 10px; z-index: 1000;">
+    <span id="error-message">Произошла ошибка. Попробуйте ещё раз.</span>
+    <button onclick="hideNotification()" style="margin-left: 10px; background-color: #EC1826; color: white; border: none; padding: 5px 10px; cursor: pointer;">Закрыть</button>
+</div>
+
+
+    <div id="status-modal" style="display:none;">
+      <h2>Изменить статус заказа</h2>
+      <label for="status-select">Выберите статус:</label>
+      <select id="status-select">
+        <option value="Оформлен">Оформлен</option>
+        <option value="В процессе">В процессе</option>
+        <option value="Выполнен">Выполнен</option>
+        <option value="Отменен">Отменен</option>
+      </select>
+      <button onclick="saveStatus()">Сохранить</button>
+      <button onclick="closeModal('status-modal')">Отмена</button>
+    </div>
+
+    <div id="date-modal" style="display:none;">
+      <h2>Изменить дату заказа</h2>
+      <div class="form-group flex-row">
+        <label for="odate">Выберите дату <span class="required">*</span></label>
+        <input type="date" id="odate" required />
+      </div>
+      <div class="form-group flex-row">
+        <label for="otime">Выберите время <span class="required">*</span></label>
+        <select id="otime" required>
+          <option value="" disabled selected>Выберите время</option>
+          <option value="09:00">09:00</option>
+          <option value="10:00">10:00</option>
+          <option value="11:00">11:00</option>
+          <option value="12:00">12:00</option>
+          <option value="13:00">13:00</option>
+          <option value="14:00">14:00</option>
+          <option value="15:00">15:00</option>
+          <option value="16:00">16:00</option>
+          <option value="17:00">17:00</option>
+          <option value="18:00">18:00</option>
+          <option value="19:00">19:00</option>
+          <option value="20:00">20:00</option>
+          <option value="21:00">21:00</option>
+        </select>
+      </div>
+      <div class="error-message" id="datetimeError"></div>
+      <button onclick="saveDate()">Сохранить</button>
+      <button onclick="closeModal('date-modal')">Отмена</button>
+    </div>
+
+    <div id="worker-list" class="modal" style="display:none;">
+      <div class="modal-content">
+        <span class="close" onclick="closeWorkerList()">&times;</span>
+        <h2>Выберите работника для назначения</h2>
+        <ul id="workers-container"></ul>
+        <button onclick="closeWorkerList()">Закрыть</button>
+      </div>
+    </div>
+
+    <!-- Заказы -->
+    <div class="section" id="orders">
+      <h2>Заказы</h2>
+
+      <!-- Контейнер для поиска и управления -->
+      <div class="orders-controls">
+        <!-- Поиск -->
+        <div class="search-container">
+          <input type="text" id="order-search-input" placeholder="Поиск по заказам..." />
+          <button class="btn btn-primary" onclick="searchOrders()">Искать</button>
+          <button class="btn btn-secondary" id="order-reset-button" style="display:none;"
+            onclick="resetOrderSearch()">Сброс</button>
+        </div>
+
+        <!-- Фильтры -->
+        <div class="filters-container">
+          <div class="filter-group">
+            <label for="order-status-filter">Статус:</label>
+            <select id="order-status-filter" onchange="filterOrders()">
+              <option value="all">Все заказы</option>
+              <option value="Оформлен">Оформлен</option>
+              <option value="В процессе">В процессе</option>
+              <option value="Выполнен">Выполнен</option>
+              <option value="Отменен">Отменен</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="worker-filter">Работник:</label>
+            <select id="worker-filter" onchange="filterOrders()">
+              <option value="all">Все заказы</option>
+              <option value="assigned">Назначен</option>
+              <option value="null">Не назначен</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="date-confirmed-filter">Дата:</label>
+            <select id="date-confirmed-filter" onchange="filterOrders()">
+              <option value="all">Все заказы</option>
+              <option value="yes">Подтвержденные</option>
+              <option value="no">Не подтвержденные</option>
+              <option value="callback">Перезвонить</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="tomorrow-filter">На завтра:</label>
+            <select id="tomorrow-filter" onchange="filterOrders()">
+              <option value="all">Все заказы</option>
+              <option value="tomorrow">Вывести на завтра</option>
+            </select>
+          </div>
+
+
+        </div>
+
+        <!-- Кнопка сброса фильтров -->
+        <button class="btn btn-secondary" onclick="resetFilters()">Сбросить фильтры</button>
+        <button class="btn btn-primary" id="export-button" onclick="exportToExcel()">Экспортировать</button>
+      </div>
+
+      <!-- Индикатор активных фильтров -->
+      <div id="active-filters" style="margin: 10px 0; color: #666; display: none;">
+        Фильтры применены
+      </div>
+
+      <!-- Таблица -->
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th data-sort="order_id" onclick="sortTable('order_id')">ID <span class="sort-icon"></span></th>
+            <th data-sort="client" onclick="sortTable('client')">Клиент <span class="sort-icon"></span></th>
+            <th data-sort="car" onclick="sortTable('car')">Машина <span class="sort-icon"></span></th>
+            <th data-sort="comment" onclick="sortTable('comment')">Комментарий <span class="sort-icon"></span></th>
+            <th data-sort="service" onclick="sortTable('service')">Услуга <span class="sort-icon"></span></th>
+            <th data-sort="worker" onclick="sortTable('worker')">Работник <span class="sort-icon"></span></th>
+            <th data-sort="order_date" onclick="sortTable('order_date')">Дата <span class="sort-icon"></span></th>
+            <th data-sort="order_status" onclick="sortTable('order_status')">Статус <span class="sort-icon"></span></th>
+            <th data-sort="payment_status" onclick="sortTable('payment_status')">Оплата <span class="sort-icon"></span>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="orders-table-body">
+          <!-- Данные будут добавлены здесь -->
+        </tbody>
+      </table>
+      <div id="order-no-results-message" style="display:none; color: red;">Нет результатов</div>
+
+    </div>
+    <script src="./JS/orders.js"> </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
+    <script>
+      function showSection(sectionId) {
+
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => section.classList.remove("active"));
+
+
+        const selectedSection = document.getElementById(sectionId);
+        if (selectedSection) {
+          selectedSection.classList.add("active");
+        }
+      }
+    </script>
+</body>
+
+</html>

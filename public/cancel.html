@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оплата отменена</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 {
+            color: #dc3545;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        .car {
+            position: absolute;
+            bottom: 20px;
+            font-size: 50px;
+            animation: driveAway 3s linear forwards;
+        }
+        @keyframes driveAway {
+            0% {
+                left: -100px;
+                opacity: 1;
+            }
+            100% {
+                left: calc(100% + 100px);
+                opacity: 0;
+            }
+        }
+        .cross {
+            font-size: 60px;
+            color: #dc3545;
+            margin-bottom: 20px;
+        }
+        .road {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 50px;
+            background: repeating-linear-gradient(
+                90deg,
+                #ccc 0,
+                #ccc 20px,
+                #f4f4f9 20px,
+                #f4f4f9 40px
+            );
+        }
+    </style>
+</head>
+<body>
+    <div class="road"></div>
+    <div class="car">🚗</div>
+    <div class="container">
+        <div class="cross">✖</div>
+        <h1>Оплата отменена</h1>
+        <p>Вы можете повторить попытку позже. Вкладка закроется через 3 секунды...</p>
+    </div>
+    <script>
+       
+        setTimeout(() => window.close(), 3000);
+    </script>
+</body>
+</html>

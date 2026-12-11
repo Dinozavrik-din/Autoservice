@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Регистрация</title>
+  <link rel="stylesheet" href="regform.css" />
+  <script src="./JS/burger.js"></script>
+  <script src="./JS/id.js"></script>
+  <link href="https://fonts.googleapis.com/css?family=Manrope:200,300,regular,500,600,700,800" rel="stylesheet" />
+</head>
+
+
+<body>
+  <!-- Шапка сайта -->
+  <header>
+    <div class="top-navigation">
+      <div class="top-bar">
+        <div class="logo">
+          <a href="./index.html">
+            <img src="./Images/лого.png" alt="AutoFather Logo" />
+          </a>
+        </div>
+        <nav class="menu">
+          <a href="index.html">Главная</a>
+          <a href="services.html">Услуги</a>
+          <a href="orderform.html">Запись</a>
+          <a href="question.html">Форум</a>
+          <a href="contacs.html">Контакты</a>
+          <a href="#" id="profile-link">
+            <img src="./Images/Профиль.png" alt="Профиль" />
+          </a>
+        </nav>
+
+        <div class="burger-menu" onclick="toggleMenu()">
+          <img src="./Images/burger.png" alt="Меню" />
+        </div>
+
+        <div class="contact-info-header">
+          <div class="place">
+            <img src="./Images/место.png" alt="Местоположение" />
+            <p>
+              <a href="https://www.google.com/maps/search/?api=1&query=Шаранговича+64" target="_blank"
+                rel="noopener noreferrer" class="address-link">
+                Шаранговича 64
+              </a>
+            </p>
+          </div>
+          <div class="number">
+            <p class="phone"><a href="tel:+375297683388">+375 (29) 768 33 88</a></p>
+            <p>Ежедневно 09:00 - 21:00</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="register-form" id="registration-form">
+    <h2>Регистрация</h2>
+    <form>
+      <div class="input-group-row">
+        <div class="input-group">
+          <i><img src="./Images/имя.png" /></i>
+          <input id="name" type="text" maxlength="50" placeholder="Имя" required />
+          <div class="error-message" id="nameError"></div>
+        </div>
+        <div class="input-group">
+          <input id="sername" type="text" maxlength="50" placeholder="Фамилия" required />
+          <div class="error-message" id="surnameError"></div>
+        </div>
+      </div>
+      <div class="input-group">
+        <i><img src="./Images/телефон (1).png" /></i>
+        <input id="phone" type="tel" placeholder="+375 (99) 999-99-99" required />
+        <div class="error-message" id="telError"></div>
+      </div>
+      <div class="input-group">
+        <i><img src="./Images/emai.png" /></i>
+        <input id="email" type="email" maxlength="100" placeholder="Почта" required />
+        <div class="error-message" id="emailError"></div>
+      </div>
+      <div class="input-group">
+        <i><img src="./Images/пароль.png" /></i>
+        <input id="password" type="password" maxlength="20" placeholder="Пароль" required />
+        <span class="password-toggle" id="togglePassword">
+          <img src="./Images/глаз.png" alt="Показать пароль" id="passwordEyeIcon">
+        </span>
+        <div class="error-message" id="passError"></div>
+      </div>
+      <div class="input-group">
+        <i><img src="./Images/пароль.png" /></i>
+        <input id="confirmPassword" type="password" maxlength="20" placeholder="Подтверждение пароля" required />
+
+        <div class="error-message" id="confirmPassError"></div>
+      </div>
+      <div id="message" class="error-message"></div>
+      <button type="submit" id="regbutton">Зарегистрироваться</button>
+    </form>
+    <a href="loginform.html" id="login-a">Уже есть аккаунт?</a>
+  </div>
+
+<div id="error-notification" class="error-notification" style="display: none; position: fixed; top: 0; left: 0; width: 100%; background-color: #f8d7da; color: #EC1826; text-align: center; padding: 10px; z-index: 1000;">
+    <span id="error-message">Произошла ошибка. Попробуйте ещё раз.</span>
+    <button onclick="hideNotification()" style="margin-left: 10px; background-color: #EC1826; color: white; border: none; padding: 5px 10px; cursor: pointer;">Закрыть</button>
+</div>
+
+
+  <footer class="footer">
+
+    <div class="footer-bottom">
+      <p>
+        © ООО "AutoFather", 2025.<br />
+        Все права защищены. Информация на сайте не является публичной офертой.<br />
+        Автор сайта: Васильева Диана.
+      </p>
+    </div>
+  </footer>
+  <script src="./JS/reg.js"></script>
+</body>
+
+</html>

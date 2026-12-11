@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вопросы</title>
+  <link rel="stylesheet" href="question.css" />
+  <link href="https://fonts.googleapis.com/css?family=Manrope:200,300,regular,500,600,700,800" rel="stylesheet" />
+  <script src="./JS/burger.js"></script>
+  <script src="./JS/id.js"></script>
+
+</head>
+
+<body>
+  <!-- Шапка сайта -->
+  <header>
+    <div class="top-navigation">
+      <div class="top-bar">
+        <div class="logo">
+          <a href=" index.html">
+            <img src="./Images/лого.png" alt="AutoFather Logo" />
+          </a>
+        </div>
+        <nav class="menu">
+          <a href="index.html">Главная</a>
+          <a href="services.html">Услуги</a>
+          <a href="orderform.html">Запись</a>
+          <a href="#">Форум</a>
+          <a href="contacs.html">Контакты</a>
+          <a href="#" id="profile-link">
+            <img src="./Images/Профиль.png" alt="Профиль" />
+          </a>
+        </nav>
+
+        <div class="burger-menu" onclick="toggleMenu()">
+          <img src=" ./Images/burger.png" alt="Меню" />
+        </div>
+
+        <div class="contact-info-header">
+          <div class="place">
+            <img src="./Images/место.png" alt="Местоположение" />
+            <p>
+              <a href="https://www.google.com/maps/search/?api=1&query=Шаранговича+64" target="_blank"
+                rel="noopener noreferrer" class="address-link">
+                Шаранговича 64
+              </a>
+            </p>
+          </div>
+          <div class="number">
+            <p class="phone"><a href="tel:+375297683388">+375 (29) 768 33 88</a></p>
+            <p>Ежедневно 09:00 - 21:00</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+<div id="error-notification" class="error-notification" style="display: none; position: fixed; top: 0; left: 0; width: 100%; background-color: #f8d7da; color: #EC1826; text-align: center; padding: 10px; z-index: 1000;">
+    <span id="error-message">Произошла ошибка. Попробуйте ещё раз.</span>
+    <button onclick="hideNotification()" style="margin-left: 10px; background-color: #EC1826; color: white; border: none; padding: 5px 10px; cursor: pointer;">Закрыть</button>
+</div>
+
+  <nav class="breadcrumbs">
+    <a href=" index.html">Главная | </a>
+    <span>Форум</span>
+  </nav>
+
+  <div class="container">
+    <div class="header">
+      <h1>Форум</h1>
+    </div>
+
+    <div class="faq-section">
+      <h2>Часто задаваемые вопросы</h2>
+      <div id="faq-container"></div> <!-- Контейнер для вопросов и ответов -->
+    </div>
+
+    <!-- Раздел задать вопрос -->
+    <div class="ask-question-section">
+      <h2>Задать вопрос</h2>
+      <textarea id="question-input" maxlength="255" placeholder="Ваш вопрос..."></textarea>
+      <button id="submit-question-button">Отправить</button>
+    </div>
+    <script src="./JS/que.js"> </script>
+  </div>
+
+  <footer class="footer">
+
+    <div class="footer-bottom">
+      <p>
+        © ООО "AutoFather", 2025.<br />
+        Все права защищены. Информация на сайте не является публичной офертой.<br />
+        Автор сайта: Васильева Диана.
+      </p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
