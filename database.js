@@ -246,8 +246,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 
 
-const stripe = require('stripe')('sk_test_51RLN6JRAU7NIc4aWv0eViPeCPbGJmyEgDsicOD72JQCciSC2a3keoZVUk2sefYsvIEE0O1NVeOxuSys2jtB5BsPT00Xm3rQ8ns'); 
-
+const stripe = require('stripe')('sk_test_замените_на_свой_ключ');
 
 
 
